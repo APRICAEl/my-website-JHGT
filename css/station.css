@@ -1,0 +1,97 @@
+#card,#info{position:absolute;top:13%;bottom:13%;width:clamp(216px,22vw,340px);padding:0;border:0;text-align:left;display:flex;align-items:center;pointer-events:none;--from:-140%;font:clamp(11px,.91vw,14px)/1.45 Arial,"Microsoft YaHei",sans-serif}
+#card{left:3%}#info{right:3%;--from:140%}
+.wing{width:100%;min-width:0;grid-template-columns:minmax(0,1fr);display:grid;gap:1.4vh;max-height:100%;overflow:auto;scrollbar-width:none;pointer-events:auto;animation:wingIn .98s cubic-bezier(.16,.78,.2,1) both}
+#info .wing{animation-delay:.09s}
+.wing .tile{background:linear-gradient(110deg,#191919f2,#0e0f11e8);border-top:1px solid #ffffff23;padding:clamp(9px,1.7vh,21px) 6%;position:relative;min-width:0;animation:unveil .85s .08s both}
+.tile:nth-child(2){animation-delay:.21s}.tile:nth-child(3){animation-delay:.34s}
+.wing .tile:before{content:'';position:absolute;top:-1px;left:0;width:18%;height:2px;background:#ffae33}
+#info .tile:before{left:auto;right:0}
+.eyeline,.land,.food,.fineRail,.capRail span,.metricRail span{font-size:.91em;color:#bbb;letter-spacing:.04em}
+.eyeline,.land{color:#ffb342;letter-spacing:.12em}
+#card .wing h1{font:bold clamp(24px,2.45vw,42px)/1.3 sans-serif;margin:.15em 0}
+#card .wing h1 small{display:inline;font:10px monospace;letter-spacing:.12em;margin-left:10px}
+#card .wing p{font:inherit;line-height:1.7;color:#ddd;margin:.6em 0}
+.capRail,.pairRail,.trackRail,.railActions,.dial{display:flex;align-items:center;justify-content:space-between}
+.capRail{font-weight:600;letter-spacing:.04em}.capRail span{font-weight:400}
+.trackRail{background:linear-gradient(#ffffff46,#ffffff46) center/100% 1px no-repeat;margin:1.2em 0}
+.trackRail i{width:4px;height:4px;border-radius:50%;background:#999}
+.trackRail .past,.trackRail .here{background:#ffae33}.trackRail .here{height:8px;width:8px;box-shadow:0 0 10px orange;animation:blinkRail 2s infinite alternate}
+.wing svg{display:block;margin:0;width:100%;overflow:visible}
+.dial svg{width:3.2em;fill:none;stroke-width:3;transform:rotate(-90deg);margin-right:.6em}
+.dial circle+circle{animation:spinRail 1.35s .54s both}
+.dial div div{color:#bbb;font-size:.86em}
+.wing em{font:inherit;font-variant-numeric:tabular-nums}.dial em{font-size:1.4em}
+.metricRail,.statRail{font:500 1.8em/1.2 Arial,sans-serif;margin:.35em 0}
+.metricRail span{font:normal .46em sans-serif}
+.statRail span{display:block;font:normal .48em/2 sans-serif;color:#eee5d2}
+.statRail:first-child span{color:#ffaf35}
+.statRail span:before{content:'';display:inline-block;width:6px;height:6px;background:currentColor;margin-right:5px;border-radius:50%}
+.barsRail>div{display:grid;grid-template-columns:3.4em 1fr 4em;align-items:center;line-height:2.1}
+.barsRail b{font:normal 1em monospace;text-align:right}
+.barsRail i{height:.65em;background:linear-gradient(90deg,#aa6321,#ffb33b,#fff1ba,#ffae33);background-size:210% 100%;mask:repeating-linear-gradient(90deg,#000 0 4px,transparent 4px 6px);transform-origin:left;animation:growRail .95s calc(.6s + var(--j)*.09s) both,sweepRail 4s infinite linear}
+.fineRail{margin-top:1em;color:#aaa}
+.railActions button{font:inherit;letter-spacing:.06em;padding:.6em 1.2em}
+#viewPulse{border-color:#ffae3366;color:#ffb342}
+.ink{stroke-dasharray:1;animation:drawRail 1.45s .6s both}
+.dotRail{animation:fadeRail .35s calc(.6s + var(--j)*.22s) both}
+.echoRail{animation:echoRail 2.4s 1.8s infinite both}
+@keyframes wingIn{from{transform:translateX(var(--from));opacity:0}}
+@keyframes unveil{from{opacity:0;clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes growRail{from{transform:scaleX(0)}}
+@keyframes sweepRail{to{background-position:210% 0}}
+@keyframes spinRail{from{stroke-dasharray:0 22}}
+@keyframes drawRail{from{stroke-dashoffset:1}}
+@keyframes echoRail{from{r:3;opacity:1}to{r:13;opacity:0}}
+@keyframes blinkRail{to{box-shadow:0 0 0 4px #ffae3333}}
+@media(max-height:730px){.wing .tile{padding:8px 5%}.wing .trace{max-height:11vh}.wing{gap:7px}.barsRail>div{line-height:1.7}}
+@media(max-width:740px){
+#card,#info{width:46%;top:57%;bottom:12%;align-items:start;font-size:10px}
+.wing{gap:6px;overscroll-behavior:contain;scrollbar-width:thin}
+#card .wing h1{font-size:18px}#card .wing h1 small,.food{display:none}
+.wing .tile{padding:8px}.dial svg{width:2em;margin-right:3px}
+.railActions button{padding:6px}.metricRail,.statRail{font-size:1.45em}
+.metricRail span{display:block;font-size:9px}.statRail span{font-size:9px}
+.barsRail>div{line-height:1.6}.trackRail{margin:.6em 0}.trackRail i{width:3px;height:3px}
+}
+@media(prefers-reduced-motion:reduce){.wing,.wing *{animation:none!important}}
+@keyframes fadeRail{from{opacity:0}}
+
+.station-metric-picker{
+ display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;
+ padding:4px;margin-bottom:1em;border:1px solid #d7a35238;background:#0a0b0d80
+}
+.station-metric-picker button{
+ grid-column:span 2;min-width:0;min-height:30px;border:1px solid #b8a58a28;border-radius:0;
+ padding:4px 0;background:#ffffff08;color:#dad3c7;font:inherit;letter-spacing:0;white-space:normal
+}
+.station-metric-picker button:nth-last-child(-n+2){grid-column:span 3}
+.station-metric-picker button:hover{background:#e9982826;color:#fff1d4;border-color:#e9a95380}
+.station-metric-picker button[aria-pressed="true"]{
+ color:#ffe5b0;background:#cb7e243d;border-color:#edb25c;
+ box-shadow:inset 0 -2px #ffb74c;font-weight:700
+}
+.station-metric-picker button:focus-visible{outline:2px solid #ffd58a;outline-offset:2px}
+.barsRail .gdp-comparison{grid-template-columns:3.4em minmax(0,1fr) minmax(5.8em,auto);gap:.3em}
+.statRail small{display:block;font-size:.42em;letter-spacing:0}
+
+.barsRail .is-current{color:#ffd17d;font-size:1.08em}
+.barsRail .is-current b,.barsRail .is-current>span{font-weight:700}
+.barsRail .is-current i{height:.82em}
+.barsRail .is-appended{border-top:1px solid #e9af6238;margin-top:.35em;padding-top:.35em}
+.comparison-rank{grid-column:2/-1;justify-self:end;color:#e4b575;font:inherit;font-size:.76em;line-height:1.2;letter-spacing:0}
+
+#card .station-title{display:flex;align-items:baseline;gap:.26em}
+#card .station-region{white-space:nowrap}
+#card .station-region{font:600 clamp(11px,1vw,15px)/1.2 system-ui,sans-serif;letter-spacing:.06em;color:#ffc983}
+@media(min-width:741px){#card .wing h1 small{display:block;margin:2px 0 0}}
+.trace .ink{stroke-dasharray:none;animation:railReveal 1080ms 480ms linear both}
+@keyframes railReveal{from{clip-path:inset(0 95.4% 0 0)}to{clip-path:inset(0 4% 0 0)}}
+.trace .dotRail{animation:railLand .36s var(--delay) both}
+@keyframes railLand{from{opacity:0;r:0}55%{opacity:1;r:4.3}}
+.railDust path{animation:railGather .62s var(--delay) both;opacity:.25}
+@keyframes railGather{from{opacity:0;transform:translateY(var(--dy))}42%{opacity:.85}to{opacity:.25;transform:none}}
+.railTip{opacity:0;transition:opacity .12s}
+.railPoint:hover .railTip{opacity:1}
+.trace:hover .echoRail{visibility:hidden}
+.trace{cursor:crosshair}
+@media(prefers-reduced-motion:reduce){.trace .ink,.trace .dotRail,.trace .echoRail,.railDust path{animation:none}}
