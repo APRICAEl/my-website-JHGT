@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/ridership.css?v=5"><script src="js/sound.js?v=music85" data-music="assets/audio/background-stream.mp3?v=fa24eb97"></script><title>京沪漫游 · 京沪时轨</title><link rel="icon" href="assets/logo.svg">
+
+<link rel="stylesheet" href="css/clock.css?v=amber15">
+<div id="atlas">
+<div class="mast">
+<div class="signature"><svg class="jh-mark" xmlns="http://www.w3.org/2000/svg" width="68" height="24" viewBox="0 0 830 216" role="img" aria-label="CH"><defs><linearGradient id="silverCH" x2="0" y2="1"><stop stop-color="#a4a6a6"/><stop offset=".17" stop-color="#e6e5e6"/><stop offset=".55" stop-color="#a1a1a1"/><stop offset="1" stop-color="#424242"/></linearGradient><linearGradient id="redCH" x2=".85" y2=".6"><stop stop-color="#ef0011"/><stop offset=".85" stop-color="#e60011"/><stop offset="1" stop-color="#991e25"/></linearGradient></defs><path fill="url(#silverCH)" d="M270 215L451 108 504 45Q519 31 497 16Q485 0 511 0H671L629 56H679L711 15Q721 0 758 0H829Q831 27 822 39L725 174Q697 215 634 215H563L623 131H573C512 215 484 215 270 215Z"/><path fill="url(#redCH)" d="M490 0H407C301 0 232 25 150 62Q57 104 13 136C-11 154 0 178 31 197Q58 215 129 215H303C352 213 408 166 457 101C428 128 392 136 340 136H114Q168 99 222 98H334C391 98 412 88 439 57Z"/></svg><h1>京沪漫游</h1><span>CITY JOURNEY</span></div>
+<nav><button id="returnMap">↻ 重播开场</button><button id="stockOpen" aria-haspopup="dialog">列车模型</button><button id="how">读表说明</button><button id="records" aria-haspopup="dialog">历年数据 ↗</button></nav>
+</div>
+<div class="stage">
+<div class="projection"><img id="ridges" src="assets/dial-ridges.png" alt="" draggable="false">
+<div class="terrain"><canvas id="strata" aria-hidden="true" width="1200" height="840"></canvas><canvas id="land" width="1200" height="630"></canvas></div>
+<div class="shaft"><i></i><b></b></div>
+<div id="face"><canvas id="plane" aria-label="四列六节编组列车沿京沪环形轨道同向运行，拖动调节经过时间"></canvas>
+<div class="hub"><div>已行驶时间</div><b id="elapsed"></b></div></div>
+</div>
+<canvas id="efficiency" width="720" height="720" role="img"></canvas>
+<section id="journeyTimes" aria-label="全程用时">
+<div class="timeTitle">全程用时</div>
+<div id="travelRows"></div>
+
+</section>
+</div>
+<div class="console"><button id="playtime" data-playing="true" aria-label="暂停"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path class="pause-icon" d="M8 5v14M16 5v14"/><path class="play-icon" d="M6 4l13 8-13 8Z"/></svg></button><button id="rewind" aria-label="重新出发">↺</button><div class="scrub"><input id="clockrange" aria-label="模拟经过时间" type="range" min="0" max="899" step=".1"><div><span>0小时</span><span>3小时</span><span>6小时</span><span>9小时</span><span>12小时</span><span>15小时</span></div></div><button id="toCity" class="navigation-button"><span>一站一城</span><span aria-hidden="true">→</span></button></div>
+</div>
+<dialog id="fleetView" aria-labelledby="stockName">
+<button id="stockExit" aria-label="关闭">×</button>
+<div class="stockKicker">京沪时轨　 /　 代表车型</div>
+<h2 id="stockName"></h2><div id="stockDetail"></div>
+<div id="stockStage" tabindex="0" aria-label="拖动或用方向键旋转六节列车，点击查看全列切换视角"></div>
+<div id="stockTools"><span id="stockLabel"></span><small id="stockHint">拖动旋转</small><button id="stockBack" type="button">返回展台</button><button id="stockView" type="button">查看全列</button></div>
+<div id="stockYears"></div>
+<p>各车型均以六节编组展示，供外观对照。用时取自京沪年表，非特定车次实测。</p>
+</dialog>
+<dialog id="clockinfo"><button id="exitInfo" aria-label="关闭">×</button><h2>京沪列车用时年表</h2>
+<p>金色标出当前四条轨道。选择年代可查看全程用时，未显示的年代会替换时间最接近的轨道。</p><div id="feat"></div><div id="historylist"></div><input type="hidden" id="years">
+<section id="ridership" aria-labelledby="ridership-heading">
+<h3 id="ridership-heading">年度客流量变化</h3>
+<div class="ridership-body">
+<div class="ridership-chart"><div class="ridership-wave" role="group" aria-label="逐年查看全线客流"></div><div class="ridership-axis" aria-hidden="true"><span>1980年代</span><span>2025</span></div></div>
+<div class="ridership-counter"><span class="ridership-year"></span><output class="ridership-value" aria-live="polite"></output><span class="ridership-unit">万人次</span></div>
+</div>
+</section></dialog>
+<dialog id="guide"><button id="dismiss">关闭</button><h3>如何读这座时间表盘？</h3>
+右下仪表以1980年代为基准，外圈和红色指针显示用时缩短比例，内圈白弧表示当年全程用时占基准的比例。金色光点沿白弧显示行驶进度。播放时仪表跟随下一列到站的列车，点击左侧年代可暂停对比。点击轨道上的列车可旋转查看对应车型。左下角列出四个年代的全程用时。横线表示行程进度，点击年代可查看与 1980 年代相比节省的时间。点击「历年数据」可切换年代。<br><br>四代列车从十二点方向同时出发，每圈代表一次北京到上海的完整旅程。每列车沿轨道按全程用时匀速模拟，环的大小只用于区分年代。外圈细针每小时走一格，十二小时转一周。<br><br>拖动底部时间轴，或沿表盘拨动指针。在最快列车抵达时，动画会暂停，方便比较其他列车的进度。继续播放可看到其余列车陆续到达。<br><br>以 1980 年代特快列车的 899 分钟为基准。高铁开通前为既有线数据。2026 年为原表计划值，未独立核实。<details><summary>查看《全程时间演变》全部 10 条记录与表内来源</summary><ol><li>1980年代 · 普速时代·特快列车 · 京沪铁路 特快列车 · 14小时59分<br>经济日报/中国国家铁路集团</li><li>1986年4月 · 直达特快开行 · 京沪铁路 直达特快 · 16小时59分（仅对照）<br>百度百科·京沪铁路（口径与上行不同）</li><li>2004年4月 · 第五次大提速 · 京沪铁路 Z字头一站直达 · 11小时58分<br>百度百科·京沪铁路</li><li>2007年4月 · 第六次大提速 · 京沪铁路 快速列车 · 9小时59分<br>百度百科·京沪铁路</li><li>2011年前 · 高铁开通前夕·既有线最快 · 京沪铁路 既有线动车组 · 9小时54分<br>人民网/光明日报</li><li>2011年6月30日 · 京沪高铁开通·250km/h等级 · 和谐号动车组 · 7小时56分（仅对照）<br>新华网</li><li>2011年6月30日 · 京沪高铁开通·300km/h等级 · 和谐号动车组 · 4小时48分<br>新华网/铁道部</li><li>2017年9月21日 · 复兴号350km/h达速 · 复兴号动车组 · 4小时24分<br>央广网/新京报</li><li>2021年6月 · 复兴号智能动车组 · 复兴号智能动车组 · 4小时18分<br>中国国家铁路集团</li><li>2026年12月28日 · 全新高标运行图·一站直达 · 复兴号（全列高标） · 4小时08分（计划）<br>国铁集团/央视新闻（2027一季度调图）</li></ol></details></dialog>
+<style>#atlas #returnMap{color:#ffb443;margin:0;padding:10px 0}#atlas .mast{gap:4px}#atlas .mast button{white-space:nowrap}</style>
+<script src="js/ridership.js?v=6"></script><script src="js/dial-init.js"></script><script src="js/three.min.js"></script><script src="js/gltf-loader.js"></script><script src="models/fleet.js"></script><script src="js/railcars.js?v=hand4"></script><script src="js/relief-stars.js?v=panel67"></script><script src="js/efficiency.js?v=clean3"></script><script src="js/clock.js?v=hand4"></script><link rel="stylesheet" href="css/cobalt.css?v=9"></html>
