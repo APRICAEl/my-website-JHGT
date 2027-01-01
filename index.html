@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/ridership.css?v=5"><title>京沪漫游 · 一站一城</title><link rel="icon" href="assets/logo.svg">
+
+<style>
+#dialWindow{padding:0;border:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:transparent;overflow:hidden}
+#dialWindow::backdrop{background:transparent}
+#dialWindow iframe{border:0;display:block;width:100%;height:100%}
+</style>
+<audio id="journeyMusic" autoplay loop preload="auto" src="assets/audio/background-stream.mp3?v=fa24eb97"></audio><script>document.getElementById("journeyMusic").volume=.85</script>
+<script src="js/sound.js?v=music85" data-music="assets/audio/background-stream.mp3?v=fa24eb97"></script>
+<dialog id="dialWindow" aria-label="列车时间表盘"></dialog>
+<canvas id="sky"></canvas>
+<header><strong><svg xmlns="http://www.w3.org/2000/svg" width="68" height="24" viewBox="0 0 830 216" role="img" aria-label="CH"><defs><linearGradient id="silverCH" x2="0" y2="1"><stop stop-color="#a4a6a6"/><stop offset=".17" stop-color="#e6e5e6"/><stop offset=".55" stop-color="#a1a1a1"/><stop offset="1" stop-color="#424242"/></linearGradient><linearGradient id="redCH" x2=".85" y2=".6"><stop stop-color="#ef0011"/><stop offset=".85" stop-color="#e60011"/><stop offset="1" stop-color="#991e25"/></linearGradient></defs><path fill="url(#silverCH)" d="M270 215L451 108 504 45Q519 31 497 16Q485 0 511 0H671L629 56H679L711 15Q721 0 758 0H829Q831 27 822 39L725 174Q697 215 634 215H563L623 131H573C512 215 484 215 270 215Z"/><path fill="url(#redCH)" d="M490 0H407C301 0 232 25 150 62Q57 104 13 136C-11 154 0 178 31 197Q58 215 129 215H303C352 213 408 166 457 101C428 128 392 136 340 136H114Q168 99 222 98H334C391 98 412 88 439 57Z"/></svg>京沪漫游　<small>CITY JOURNEY</small></strong><div><button id="menu">全线 23 站</button></div></header>
+<article id="card"></article><aside id="info"></aside>
+<footer class="navigation-dock" aria-label="站点导航">
+<div class="navigation-group"><button id="backAtlas" class="navigation-button">← 京沪时轨</button><button id="prev" class="navigation-button navigation-icon" aria-label="上一站">‹</button></div>
+<div class="station-navigation-hint"><div id="rail"></div>拖动地球或点选站点 · 滚轮切换</div>
+<div class="navigation-group"><button id="next" class="navigation-button navigation-icon" aria-label="下一站">›</button><button id="openPulse" class="navigation-button" aria-haspopup="dialog">城市脉动 →</button></div>
+</footer>
+<dialog id="dlg"><button id="close">×</button><strong>京沪高铁</strong><div id="list"></div></dialog>
+
+
+<div id="atlas">
+<canvas id="plane"></canvas>
+<header><strong id="brand"></strong><button id="again">↻　重播扫描</button></header>
+<div id="readout"><small>01　/　TIME FOLD</small><h2 id="heading">地理原图</h2><p>北京　—　上海<br>拖动年份，看地形随旅程缩短而折起。</p>
+<section><div><small>运营时速</small><b id="velocity"></b> km/h</div><div><small>全程用时 · 时 / 分</small><b id="duration"></b></div></section>
+<p id="gain"></p><button id="explain">ⓘ　数据与形变说明</button></div>
+<div id="stamp"><span id="yr"></span><small id="eventName"></small></div>
+<div id="key"><span style="color:#ff9e16">━　时间距离</span><br>┄　原始线路<br>23 站 · 1,318 公里</div>
+<section id="ridership" inert aria-labelledby="ridership-heading">
+<h3 id="ridership-heading">年度客流量变化</h3>
+<div class="ridership-body">
+<div class="ridership-chart"><div class="ridership-wave" role="group" aria-label="逐年查看全线客流"></div><div class="ridership-axis" aria-hidden="true"><span>1980年代</span><span>2025</span></div></div>
+<div class="ridership-counter"><span class="ridership-year"></span><output class="ridership-value" aria-live="polite"></output><span class="ridership-unit">万人次</span></div>
+</div>
+</section>
+<div id="timeline"><button id="run"></button><div id="track"><input type="range" id="years" min="0" max="7" step=".001" value="0" aria-label="年份"><div id="ticks"></div></div><button id="enter">一站一城　→</button></div>
+</div>
+<dialog id="guide"><button id="dismiss">关闭</button><h3>地图如何折叠？</h3>
+地形采用 Terrarium 高程数据。山体高度经夸张处理，折痕表现旅行时间变化，不能用于测高。<br><br>以 1980 年代特快列车的 899 分钟为基准。拖动时地图连续变化，面板显示最近节点的表内数值。松手后自动对齐。高铁开通后的滑块可停在逐年客流位置，地图和运行指标仍按原有节点展示。时间轴按 8 个历史与计划节点等距排列，地图按各阶段用时占基准用时的比例平滑收缩。<br><br>2026 年 12 月 28 日为表中计划值，未独立核实。时速空缺以“—”表示。1986 年直达特快及 2011 年 250 km/h 等级按原表排除在趋势之外。<details><summary>查看《全程时间演变》全部 10 条记录与表内来源</summary><ol><li>1980年代 · 普速时代·特快列车 · 京沪铁路 特快列车 · 14小时59分<br>经济日报/中国国家铁路集团</li><li>1986年4月 · 直达特快开行 · 京沪铁路 直达特快 · 16小时59分（仅对照）<br>百度百科·京沪铁路（口径与上行不同）</li><li>2004年4月 · 第五次大提速 · 京沪铁路 Z字头一站直达 · 11小时58分<br>百度百科·京沪铁路</li><li>2007年4月 · 第六次大提速 · 京沪铁路 快速列车 · 9小时59分<br>百度百科·京沪铁路</li><li>2011年前 · 高铁开通前夕·既有线最快 · 京沪铁路 既有线动车组 · 9小时54分<br>人民网/光明日报</li><li>2011年6月30日 · 京沪高铁开通·250km/h等级 · 和谐号动车组 · 7小时56分（仅对照）<br>新华网</li><li>2011年6月30日 · 京沪高铁开通·300km/h等级 · 和谐号动车组 · 4小时48分<br>新华网/铁道部</li><li>2017年9月21日 · 复兴号350km/h达速 · 复兴号动车组 · 4小时24分<br>央广网/新京报</li><li>2021年6月 · 复兴号智能动车组 · 复兴号智能动车组 · 4小时18分<br>中国国家铁路集团</li><li>2026年12月28日 · 全新高标运行图·一站直达 · 复兴号（全列高标） · 4小时08分（计划）<br>国铁集团/央视新闻（2027一季度调图）</li></ol></details>开场地形取自 AWS Terrain Tiles（Mapzen Terrarium，第 6 级），沿线高程重采样至约 4.4 公里网格，垂直方向夸张显示。仅用于区域地貌展示。<br><br>时空折叠底图仅保留京、津、冀、鲁、皖、苏、沪七省市的 DataV 省级轮廓和现有 23 站，高铁开通前的既有线数据仅作时间对照。沿线站点以线路中部为中心，按全程参考用时比例收缩，外围网格平滑过渡。折痕表达时间压缩，纸面起伏不代表真实海拔。各站不代表当年实际停站，形变不表示分段实测时刻。点击金色站点可进入城市。 </dialog>
+<script src="js/three.min.js"></script>
+<script src="models/train.js"></script>
+<script src="models/beijing.js"></script>
+<script src="models/langfang.js"></script>
+<script src="models/tianjin.js"></script>
+<script src="models/kunshan.js"></script>
+<script src="models/shanghai.js?v=glow48"></script>
+<script src="models/tengzhou.js"></script>
+<script src="models/qufu.js"></script>
+<script src="models/suzhou-anhui.js"></script>
+<script src="models/suzhou.js"></script><script src="models/wuxi.js?v=glow48"></script><script src="models/changzhou.js?v=glow48"></script><script src="models/danyang.js"></script><script src="models/zhenjiang.js?v=glow48"></script><script src="models/nanjing.js?v=glow48"></script><link rel="stylesheet" href="css/station.css?v=rail5"><script src="js/station.js?v=16"></script><script src="assets/pulse/landmarks.js?v=14"></script><script src="js/ridership.js?v=6"></script><script src="js/corridor.js?v=trackside"></script><script src="js/app.js?v=classic11"></script><link rel="stylesheet" href="css/cobalt.css?v=9"><script type="module" src="js/gesture.js?v=wave8"></script></html>
